@@ -40,4 +40,6 @@ After an update, check both languages and menu tabs in the production preview. T
 
 ## Deploy with GitHub Pages
 
-In the repository's **Settings → Pages**, choose **GitHub Actions** under **Build and deployment → Source**. The **Deploy website to GitHub Pages** workflow builds and publishes changes pushed to `main`. After enabling Pages for the first time, run that workflow from the **Actions** tab. The deployment job shows the published URL.
+GitHub Pages uses **Deploy from a branch → main → / (root)**. The Vite source entry point is `src/index.html`. The repository root contains the generated `index.html`, `assets/`, `models/`, and `photos/` for GitHub Pages.
+
+After editing source files or replacing public assets, run `npm run build:pages`, then commit the source changes and the updated generated files together. Push to `main` to publish.

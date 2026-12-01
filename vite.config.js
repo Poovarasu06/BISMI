@@ -6,7 +6,13 @@ const escape = (value) => value.replace(/[&<>"']/g, (character) => ({
 })[character]);
 
 export default defineConfig({
+  root: 'src',
   base: './',
+  publicDir: '../public',
+  build: {
+    outDir: '../dist',
+    emptyOutDir: true,
+  },
   plugins: [{
     name: 'restaurant-metadata',
     transformIndexHtml(html) {
