@@ -1,4 +1,7 @@
 // Edit restaurant details, optional assets, and the bilingual menu here.
+const phone = '6380281343';
+const call = `tel:+91${phone}`;
+
 export const restaurant = {
   name: { en: 'Hotel Bismi', ta: 'ஹோட்டல் பிஸ்மி' },
   locality: { en: 'Bahour, Puducherry', ta: 'பாகூர், புதுச்சேரி' },
@@ -13,12 +16,12 @@ export const restaurant = {
     postalCode: '607402',
     addressCountry: 'IN',
   },
-  phone: '085267 54902',
-  call: 'tel:+918526754902',
+  phone,
+  call,
   orderContact: {
     name: { en: 'Minkaz', ta: 'மின்காஸ்' },
-    phone: '6380281343',
-    call: 'tel:+916380281343',
+    phone,
+    call,
   },
   services: [
     { icon: 'utensils', en: 'Dine-in', ta: 'உள்ளே சாப்பிட' },
