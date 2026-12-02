@@ -24,7 +24,7 @@ export const restaurant = {
     { icon: 'utensils', en: 'Dine-in', ta: 'உள்ளே சாப்பிட' },
     { icon: 'bag', en: 'Takeaway', ta: 'பார்சல்' },
   ],
-  maps: 'https://www.google.com/maps/place/HOTEL+BISMI/@11.8095564,79.7429441,18z/data=!4m2!3m1!1s0x3a549fe651e3bde7:0x9e38215b82c9d46c',
+  maps: 'https://www.google.com/maps/place/HOTEL+BISMI/@11.8096479,79.7017439,13z/data=!4m10!1m2!2m1!1sHOTEL+BISMI!3m6!1s0x3a549fe651e3bde7:0x9e38215b82c9d46c!8m2!3d11.8095564!4d79.7429441!15sCgtIT1RFTCBCSVNNSVoNIgtob3RlbCBiaXNtaZIBFGZhc3RfZm9vZF9yZXN0YXVyYW504AEA!16s%2Fg%2F11t9_6wy1t?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
   directions: 'https://www.google.com/maps/dir/?api=1&destination=11.8095564%2C79.7429441',
   geo: { latitude: 11.8095564, longitude: 79.7429441 },
   description: {
@@ -43,16 +43,16 @@ export const restaurant = {
 
 export const menu = {
   lunch: [
-    { id: 'chicken-biriyani', category: 'chicken', en: 'Chicken Biriyani', ta: 'சிக்கன் பிரியாணி' },
-    { id: 'egg-biriyani', category: 'egg', en: 'Egg Biriyani', ta: 'முட்டை பிரியாணி' },
+    { id: 'chicken-biriyani', category: 'chicken', price: 100, en: 'Chicken Biriyani', ta: 'சிக்கன் பிரியாணி' },
+    { id: 'egg-biriyani', category: 'egg', price: 100, en: 'Egg Biriyani', ta: 'முட்டை பிரியாணி' },
   ],
   night: [
-    { id: 'chicken-fried-rice', category: 'chicken', en: 'Chicken Fried Rice', ta: 'சிக்கன் ஃப்ரைட் ரைஸ்' },
-    { id: 'egg-fried-rice', category: 'egg', en: 'Egg Fried Rice', ta: 'முட்டை ஃப்ரைட் ரைஸ்' },
-    { id: 'veg-fried-rice', category: 'veg', en: 'Veg Fried Rice', ta: 'வெஜ் ஃப்ரைட் ரைஸ்' },
-    { id: 'chicken-fried-noodles', category: 'chicken', en: 'Chicken Fried Noodles', ta: 'சிக்கன் ஃப்ரைட் நூடுல்ஸ்' },
-    { id: 'egg-fried-noodles', category: 'egg', en: 'Egg Fried Noodles', ta: 'முட்டை ஃப்ரைட் நூடுல்ஸ்' },
-    { id: 'veg-fried-noodles', category: 'veg', en: 'Veg Fried Noodles', ta: 'வெஜ் ஃப்ரைட் நூடுல்ஸ்' },
-    { id: 'chicken-65', category: 'chicken', en: 'Chicken 65', ta: 'சிக்கன் 65' },
+    { id: 'chicken-fried-rice', category: 'chicken', price: 90, en: 'Chicken Fried Rice', ta: 'சிக்கன் ஃப்ரைட் ரைஸ்' },
+    { id: 'egg-fried-rice', category: 'egg', price: 70, en: 'Egg Fried Rice', ta: 'முட்டை ஃப்ரைட் ரைஸ்' },
+    { id: 'veg-fried-rice', category: 'veg', price: 60, en: 'Veg Fried Rice', ta: 'வெஜ் ஃப்ரைட் ரைஸ்' },
+    { id: 'chicken-fried-noodles', category: 'chicken', price: 90, en: 'Chicken Fried Noodles', ta: 'சிக்கன் ஃப்ரைட் நூடுல்ஸ்' },
+    { id: 'egg-fried-noodles', category: 'egg', price: 70, en: 'Egg Fried Noodles', ta: 'முட்டை ஃப்ரைட் நூடுல்ஸ்' },
+    { id: 'veg-fried-noodles', category: 'veg', price: 60, en: 'Veg Fried Noodles', ta: 'வெஜ் ஃப்ரைட் நூடுல்ஸ்' },
+    { id: 'chicken-65', category: 'chicken', price: 90, en: 'Chicken 65', ta: 'சிக்கன் 65' },
   ],
 };
