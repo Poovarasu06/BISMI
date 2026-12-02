@@ -1,24 +1,15 @@
 import { restaurant } from './restaurant.js';
 import { asset } from './markup.js';
 
-async function hasGlb(url, signal) {
-  const headers = url.startsWith('data:') ? undefined : { Range: 'bytes=0-11' };
-  const response = await fetch(url, { headers, signal });
-  if (!response.ok || !response.body) return false;
+async function fetchGlb(url, signal) {
+  const response = await fetch(url, { signal });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Model download failed');
 
-  // A static host may return index.html and HTTP 200 for an absent model.
-  const reader = response.body.getReader();
-  const signature = [];
-  try {
-    while (signature.length < 4) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      signature.push(...value.subarray(0, 4 - signature.length));
-    }
-    return new TextDecoder().decode(Uint8Array.from(signature)) === 'glTF';
-  } finally {
-    await reader.cancel();
-  }
+  const bytes = await response.arrayBuffer();
+  // Some static hosts respond with HTML for a missing model.
+  if (bytes.byteLength < 12 || new DataView(bytes).getUint32(0, true) !== 0x46546c67) return null;
+  return bytes;
 }
 
 export function connectShop(section, t, language) {
@@ -36,9 +27,17 @@ export function connectShop(section, t, language) {
     open.setAttribute('aria-disabled', 'true');
     status.textContent = t.loading;
     let viewer;
-    let timer;
-    const fail = () => {
+    let modelUrl;
+    const request = new AbortController();
+    const timer = setTimeout(() => fail(), 45000);
+    const release = () => {
+      if (modelUrl) URL.revokeObjectURL(modelUrl);
+      modelUrl = undefined;
+    };
+    const fail = (message = t.modelFailed) => {
       clearTimeout(timer);
+      request.abort();
+      release();
       const hadFocus = document.activeElement === reset || document.activeElement === viewer;
       stage.hidden = true;
       controls.hidden = true;
@@ -47,23 +46,26 @@ export function connectShop(section, t, language) {
       open.removeAttribute('aria-disabled');
       if (hadFocus) open.focus();
       viewer?.remove();
-      status.textContent = t.coming;
+      status.textContent = message;
     };
 
     try {
-      const source = restaurant.model.startsWith('data:') ? restaurant.model : asset(restaurant.model);
-      if (!await hasGlb(source, AbortSignal.timeout(10000))) {
-        fail();
-        return;
-      }
       const gl = document.createElement('canvas').getContext('webgl2');
       if (!gl) {
-        fail();
+        fail(t.modelUnsupported);
         return;
       }
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      const source = restaurant.model.startsWith('data:') ? restaurant.model : asset(restaurant.model);
+      const bytes = await fetchGlb(source, request.signal);
+      if (!bytes) {
+        fail(t.coming);
+        return;
+      }
       await import('@google/model-viewer');
-      if (!section.isConnected) return;
+      if (!section.isConnected || request.signal.aborted) {
+        clearTimeout(timer);
+        return;
+      }
 
       viewer = document.createElement('model-viewer');
       viewer.setAttribute('alt', t.storefront);
@@ -94,9 +96,12 @@ export function connectShop(section, t, language) {
         viewer.append(marker);
       }
 
-      viewer.addEventListener('error', fail, { once: true });
+      viewer.addEventListener('error', (event) => {
+        fail(event.detail?.type === 'webglcontextlost' ? t.modelUnsupported : t.modelFailed);
+      }, { once: true });
       viewer.addEventListener('load', () => {
         clearTimeout(timer);
+        release();
         if (!viewer.isConnected) return;
         initialCamera = {
           cameraOrbit: viewer.getCameraOrbit().toString(),
@@ -112,8 +117,9 @@ export function connectShop(section, t, language) {
 
       stage.hidden = false;
       stage.append(viewer);
-      viewer.src = source;
-      timer = setTimeout(fail, 30000);
+      // Reuse the verified response so the browser downloads the GLB only once.
+      modelUrl = URL.createObjectURL(new Blob([bytes], { type: 'model/gltf-binary' }));
+      viewer.src = modelUrl;
     } catch {
       fail();
     }

@@ -17,6 +17,8 @@ export const strings = {
     more: 'Increase quantity of {dish}', remove: 'Remove {dish}',
     storefront: 'Hotel Bismi storefront', shopTitle: 'Explore the shop',
     coming: '3D storefront coming soon.', view: 'View in 3D', loading: 'Loading the 3D storefront…',
+    modelFailed: 'Could not load the 3D storefront. Tap View in 3D to try again.',
+    modelUnsupported: '3D is unavailable in this browser. Try a browser with WebGL 2 support.',
     modelKeys: 'Use the arrow keys to rotate and Page Up or Page Down to zoom.',
     reset: 'Reset View', controls: 'On a phone, drag to rotate and pinch to zoom. On desktop, drag to rotate and scroll to zoom.',
     address: 'Address', phone: 'Phone', service: 'Service options', hours: 'Opening hours',
@@ -42,6 +44,8 @@ export const strings = {
     more: '{dish} அளவைக் கூட்ட', remove: '{dish} நீக்க',
     storefront: 'ஹோட்டல் பிஸ்மி கடைமுகப்பு', shopTitle: 'கடையைப் பாருங்கள்',
     coming: 'கடைமுகப்பின் 3D காட்சி விரைவில் வரும்.', view: '3D காட்சியைப் பார்க்க', loading: 'கடைமுகப்பின் 3D காட்சி ஏற்றப்படுகிறது…',
+    modelFailed: '3D கடைமுகப்பை ஏற்ற முடியவில்லை. மீண்டும் முயல 3D காட்சியைப் பார்க்க என்பதைத் தட்டவும்.',
+    modelUnsupported: 'இந்த உலாவியில் 3D கிடைக்கவில்லை. WebGL 2 ஆதரவுள்ள உலாவியைப் பயன்படுத்தவும்.',
     modelA11y: {
       'interaction-prompt': 'சுழற்ற அம்புக்குறி விசைகளையும், பெரிதாக்க அல்லது சிறிதாக்க Page Up அல்லது Page Down விசையையும் பயன்படுத்தவும்.',
       left: 'இடப்பக்கக் காட்சி', right: 'வலப்பக்கக் காட்சி', front: 'முன்பக்கக் காட்சி', back: 'பின்பக்கக் காட்சி',

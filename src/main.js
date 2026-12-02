@@ -2,6 +2,7 @@ import '@fontsource-variable/bricolage-grotesque/wght.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource-variable/noto-sans-tamil/wght.css';
 import './style.css';
+import logo from './hotel-bismi-logo.png';
 import { restaurant, menu } from './restaurant.js';
 import { strings } from './strings.js';
 import { icon } from './icons.js';
@@ -61,7 +62,7 @@ const phoneLink = (className, text, destination = restaurant.call) =>
   `<a class="${className}" href="${escape(destination)}">${icon('phone')}${em(text)}</a>`;
 
 function brand() {
-  return `<a class="brand" href="#home"><span class="brand-mark">${icon('utensils')}</span><span>${escape(local(restaurant.name))}</span></a>`;
+  return `<a class="brand" href="#home"><img class="brand-mark" src="${escape(logo)}" alt="" width="36" height="36"><span>${escape(local(restaurant.name))}</span></a>`;
 }
 
 function sign() {
