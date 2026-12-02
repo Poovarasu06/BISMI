@@ -141,6 +141,7 @@ function render() {
           <aside class="takeaway" aria-labelledby="list-title">
             <div class="takeaway-title"><span class="tile-icon">${icon('bag')}</span><h3 id="list-title">${em('list')}</h3><span id="list-count" class="count"></span></div>
             <div id="order-items"></div>
+            <p id="order-total" class="order-total" aria-live="polite" aria-atomic="true"></p>
             <p class="order-note">${em('confirmOrder')}</p>
             <p class="order-contact">${escape(local(restaurant.orderContact.name))} · <a href="${escape(restaurant.orderContact.call)}">${escape(restaurant.orderContact.phone)}</a></p>
             <div class="list-actions">
@@ -248,13 +249,16 @@ function renderDishes() {
 }
 
 function renderList() {
-  select('#list-count').textContent = [...list.values()].reduce((sum, amount) => sum + amount, 0);
+  const orderItems = [...list].map(([id, amount]) => ({
+    dish: dishes.find((item) => item.id === id),
+    amount,
+  }));
+  select('#list-count').textContent = orderItems.reduce((sum, item) => sum + item.amount, 0);
   select('#copy-list').disabled = list.size === 0;
   select('#order-items').innerHTML = list.size
-    ? `<ul class="order-list">${[...list].map(([id, amount]) => {
-      const dish = dishes.find((item) => item.id === id);
+    ? `<ul class="order-list">${orderItems.map(({ dish, amount }) => {
       const button = (action, glyph, key, inactive) =>
-        `<button type="button" class="icon-button" data-item="${escape(id)}" data-action="${action}" aria-label="${escape(dishLabel(key, dish))}" ${inactive ? 'aria-disabled="true"' : ''}>${icon(glyph)}</button>`;
+        `<button type="button" class="icon-button" data-item="${escape(dish.id)}" data-action="${action}" aria-label="${escape(dishLabel(key, dish))}" ${inactive ? 'aria-disabled="true"' : ''}>${icon(glyph)}</button>`;
       return `<li class="order-item"><span class="order-name">${escape(local(dish))}</span>
           <div class="quantity">
             ${button('less', 'minus', 'less', amount === 1)}
@@ -265,6 +269,16 @@ function renderList() {
         </li>`;
     }).join('')}</ul>`
     : `<p class="list-empty">${em('listEmpty')}</p>`;
+
+  const total = select('#order-total');
+  total.replaceChildren();
+  if (!orderItems.length) return;
+  if (orderItems.some(({ dish }) => !Number.isFinite(dish.price))) {
+    total.textContent = label('confirmPrice');
+    return;
+  }
+  const amount = orderItems.reduce((sum, item) => sum + item.dish.price * item.amount, 0);
+  total.innerHTML = `<span>${em('orderTotal')}</span><strong>${escape(number.format(amount))}</strong>`;
 }
 
 let toastTimer;

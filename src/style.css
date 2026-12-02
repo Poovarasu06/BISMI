@@ -447,6 +447,17 @@ h2 {
   font-size: .88rem;
   line-height: 1.55;
 }
+.order-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 12px;
+  font-weight: 700;
+}
+.order-total:empty { display: none; }
+.order-total strong { color: var(--lime); font-size: 1.125rem; font-variant-numeric: tabular-nums; }
 .order-note { margin-block: 13px; font-size: .83rem; line-height: 1.5; color: var(--muted); }
 .order-contact { margin-bottom: 12px; font-size: .87rem; font-weight: 700; }
 .order-contact a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
